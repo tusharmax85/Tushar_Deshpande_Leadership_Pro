@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tushar Deshpande · Engineering Leader · Apple</title>
+<style>
+:root {
+  --blue:#0071e3; --blue2:#34aadc; --blue-dim:rgba(0,113,227,.13);
+  --gold:#d4a843; --gold-dim:rgba(212,168,67,.12);
+  --green:#30d158; --green-dim:rgba(48,209,88,.1);
+  --orange:#ff9f0a; --orange-dim:rgba(255,159,10,.1);
+  --purple:#bf5af2; --purple-dim:rgba(191,90,242,.1);
+  --surface:rgba(255,255,255,.055); --border:rgba(255,255,255,.09);
+  --r:20px; --rs:13px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue','Segoe UI',Arial,sans-serif;
+  background:#000;color:#fff;overflow-x:hidden;}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:#111;}
+::-webkit-scrollbar-thumb{background:#333;border-radius:9px;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;inset-x:0;z-index:200;display:grid;
+  grid-template-columns:auto 1fr auto;align-items:center;
+  padding:0 48px;height:62px;gap:32px;
+  background:rgba(8,8,12,.55);
+  backdrop-filter:blur(28px) saturate(200%);
+  -webkit-backdrop-filter:blur(28px) saturate(200%);
+  border-bottom:1px solid rgba(255,255,255,.1);
+  box-shadow:0 1px 0 rgba(255,255,255,.04),0 8px 32px rgba(0,0,0,.45);
+  transition:background .35s,box-shadow .35s;}
+nav.scrolled{background:rgba(4,4,8,.78);
+  box-shadow:0 1px 0 rgba(255,255,255,.06),0 12px 40px rgba(0,0,0,.6);}
+.nav-logo{font-size:17px;font-weight:700;letter-spacing:-.4px;white-space:nowrap;}
+.nav-logo span{color:var(--blue);}
+.nav-links{display:flex;list-style:none;justify-content:space-between;width:100%;}
+.nav-links a{display:block;text-align:center;font-size:12px;font-weight:500;
+  color:rgba(255,255,255,.46);text-decoration:none;letter-spacing:.4px;
+  padding:7px 18px;border-radius:8px;white-space:nowrap;
+  transition:color .2s,background .2s;}
+.nav-links a:hover{color:rgba(255,255,255,.9);background:rgba(255,255,255,.06);}
+.nav-links a.active{color:#fff;}
+.nav-right{display:flex;justify-content:flex-end;}
+.nav-cta{font-size:12px;font-weight:600;color:#fff;background:var(--blue);
+  border-radius:99px;padding:7px 20px;cursor:pointer;border:none;text-decoration:none;
+  white-space:nowrap;
+  box-shadow:0 2px 16px rgba(0,113,227,.35);
+  transition:background .2s,box-shadow .2s,transform .15s;}
+.nav-cta:hover{background:#0077ed;box-shadow:0 4px 24px rgba(0,113,227,.5);transform:translateY(-1px);}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;position:relative;overflow:hidden;padding:90px 24px 70px;}
+.hero-orb{position:absolute;pointer-events:none;border-radius:50%;filter:blur(80px);opacity:.35;}
+.orb1{width:700px;height:700px;top:-150px;left:50%;transform:translateX(-50%);
+  background:radial-gradient(circle,rgba(0,113,227,.7),transparent 60%);}
+.orb2{width:400px;height:400px;bottom:100px;right:-100px;
+  background:radial-gradient(circle,rgba(212,168,67,.5),transparent 60%);}
+.orb3{width:300px;height:300px;bottom:0;left:-80px;
+  background:radial-gradient(circle,rgba(48,209,88,.35),transparent 60%);}
+.hero-grid{position:absolute;inset:0;opacity:.035;
+  background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);
+  background-size:50px 50px;}
+.hero-inner{position:relative;z-index:2;text-align:center;max-width:900px;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;font-size:11px;
+  color:var(--blue);font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+  border:1px solid rgba(0,113,227,.4);border-radius:99px;padding:6px 18px;margin-bottom:30px;
+  opacity:0;animation:fadeUp .8s .1s forwards;}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--blue);
+  border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.6)}}
+.hero-name{font-size:clamp(48px,9vw,100px);font-weight:800;letter-spacing:-4px;
+  line-height:.92;opacity:0;animation:fadeUp .8s .25s forwards;}
+.hero-name .accent{background:linear-gradient(135deg,var(--blue),var(--blue2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-role{font-size:clamp(16px,2.2vw,22px);font-weight:300;color:rgba(255,255,255,.45);
+  margin-top:20px;letter-spacing:.5px;opacity:0;animation:fadeUp .8s .4s forwards;}
+.hero-tagline{font-size:clamp(13px,1.5vw,16px);color:rgba(255,255,255,.28);
+  margin-top:12px;line-height:1.7;max-width:600px;margin-left:auto;margin-right:auto;
+  opacity:0;animation:fadeUp .8s .55s forwards;}
+
+/* Hero stats strip */
+.hero-stats{display:flex;gap:10px;margin-top:50px;justify-content:center;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .8s .7s forwards;}
+.hstat{background:var(--surface);border:1px solid var(--border);border-radius:var(--rs);
+  padding:18px 28px;text-align:center;min-width:120px;position:relative;overflow:hidden;
+  transition:border-color .3s,transform .3s;}
+.hstat:hover{border-color:rgba(255,255,255,.2);transform:translateY(-4px);}
+.hstat::before{content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.04),transparent);pointer-events:none;}
+.hstat-num{font-size:38px;font-weight:800;letter-spacing:-2px;line-height:1;}
+.hstat-num sup{font-size:18px;}
+.hstat-label{font-size:10px;color:rgba(255,255,255,.35);margin-top:5px;
+  letter-spacing:1px;text-transform:uppercase;}
+.hstat.blue .hstat-num{color:var(--blue);}
+.hstat.gold .hstat-num{color:var(--gold);}
+.hstat.green .hstat-num{color:var(--green);}
+.hstat.orange .hstat-num{color:var(--orange);}
+.hstat.purple .hstat-num{color:var(--purple);}
+
+.scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+  z-index:2;opacity:0;animation:fadeUp .8s 1.2s forwards;
+  display:flex;flex-direction:column;align-items:center;gap:8px;}
+.scroll-cue span{font-size:9px;letter-spacing:2.5px;color:rgba(255,255,255,.18);text-transform:uppercase;}
+.scroll-cue svg{opacity:.2;animation:bob 2s infinite;}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── SECTIONS ── */
+.section{padding:90px 48px;max-width:1160px;margin:0 auto;}
+.sec-eyebrow{font-size:10.5px;color:var(--blue);letter-spacing:3px;
+  text-transform:uppercase;font-weight:700;margin-bottom:10px;}
+.sec-heading{font-size:clamp(26px,3.5vw,42px);font-weight:800;letter-spacing:-1.5px;line-height:1.05;}
+.sec-sub{font-size:14.5px;color:rgba(255,255,255,.38);margin-top:10px;
+  max-width:540px;line-height:1.6;}
+.band{padding:90px 0;}
+.band-light{background:#f5f5f7;}
+.band-dark{background:#000;}
+.band-900{background:#0a0a0a;}
+.on-light .sec-eyebrow{color:var(--blue);}
+.on-light .sec-heading{color:#1d1d1f;}
+.on-light .sec-sub{color:#6e6e73;}
+
+/* ── GRID ── */
+.grid{display:grid;gap:14px;margin-top:44px;}
+.g-2{grid-template-columns:repeat(2,1fr);}
+.g-3{grid-template-columns:repeat(3,1fr);}
+.g-4{grid-template-columns:repeat(4,1fr);}
+.g-5{grid-template-columns:repeat(5,1fr);}
+.g-32{grid-template-columns:3fr 2fr;}
+.g-23{grid-template-columns:2fr 3fr;}
+.g-12{grid-template-columns:1fr 2fr;}
+.span2{grid-column:span 2;}
+.span3{grid-column:span 3;}
+.span4{grid-column:span 4;}
+
+/* ── CARDS ── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:28px;position:relative;overflow:hidden;
+  transition:border-color .25s,transform .3s,background .25s;}
+.card:hover{border-color:rgba(255,255,255,.2);transform:translateY(-4px);}
+.card.blue{border-color:rgba(0,113,227,.2);}
+.card.blue:hover{border-color:var(--blue);background:var(--blue-dim);}
+.card.gold{border-color:rgba(212,168,67,.2);}
+.card.gold:hover{border-color:var(--gold);background:var(--gold-dim);}
+.card.green{border-color:rgba(48,209,88,.2);}
+.card.green:hover{border-color:var(--green);background:var(--green-dim);}
+.card.orange{border-color:rgba(255,159,10,.2);}
+.card.orange:hover{border-color:var(--orange);background:var(--orange-dim);}
+.card.purple{border-color:rgba(191,90,242,.2);}
+.card.purple:hover{border-color:var(--purple);background:var(--purple-dim);}
+.card-icon{font-size:28px;margin-bottom:14px;display:block;}
+.card-title{font-size:15.5px;font-weight:700;letter-spacing:-.3px;margin-bottom:8px;}
+.card-body{font-size:13px;color:rgba(255,255,255,.45);line-height:1.6;}
+
+/* Light card */
+.lcard{background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:var(--r);
+  padding:28px;box-shadow:0 2px 20px rgba(0,0,0,.06);
+  transition:transform .3s,box-shadow .3s;}
+.lcard:hover{transform:translateY(-5px);box-shadow:0 14px 40px rgba(0,0,0,.12);}
+.lcard .card-title{color:#1d1d1f;}
+.lcard .card-body{color:#6e6e73;}
+.lcard .card-icon{filter:none;}
+
+/* Big metric */
+.big-num{font-size:56px;font-weight:800;letter-spacing:-3px;line-height:1;}
+.big-unit{font-size:26px;}
+.big-label{font-size:11.5px;color:rgba(255,255,255,.38);margin-top:8px;
+  line-height:1.5;letter-spacing:.3px;}
+
+/* Tags */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+.tag{font-size:11px;font-weight:600;padding:4px 11px;border-radius:99px;
+  background:var(--blue-dim);color:var(--blue);border:1px solid rgba(0,113,227,.2);}
+.tag.gold{background:var(--gold-dim);color:var(--gold);border-color:rgba(212,168,67,.2);}
+.tag.green{background:var(--green-dim);color:var(--green);border-color:rgba(48,209,88,.2);}
+.tag.orange{background:var(--orange-dim);color:var(--orange);border-color:rgba(255,159,10,.2);}
+.tag.purple{background:var(--purple-dim);color:var(--purple);border-color:rgba(191,90,242,.2);}
+.tag.white{background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.1);}
+
+/* ── PRODUCT CHIPS ── */
+.lob-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:40px;}
+.lob{background:#fff;border-radius:var(--r);padding:20px 14px;text-align:center;
+  box-shadow:0 2px 16px rgba(0,0,0,.06);transition:transform .3s,box-shadow .3s;}
+.lob:hover{transform:translateY(-5px);box-shadow:0 14px 36px rgba(0,0,0,.12);}
+.lob-icon{font-size:34px;margin-bottom:10px;}
+.lob-name{font-size:13px;font-weight:700;color:#1d1d1f;}
+.lob-desc{font-size:11px;color:#6e6e73;margin-top:3px;}
+
+/* ── TIMELINE ── */
+.timeline{position:relative;margin-top:44px;padding-left:30px;}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;
+  width:2px;background:linear-gradient(to bottom,var(--blue),var(--gold),var(--green));}
+.titem{position:relative;padding:0 0 50px 36px;}
+.titem:last-child{padding-bottom:0;}
+.titem::before{content:'';position:absolute;left:-6px;top:6px;width:14px;height:14px;
+  border-radius:50%;border:2px solid var(--blue);background:#000;z-index:2;}
+.titem.gold::before{border-color:var(--gold);}
+.titem.green::before{border-color:var(--green);}
+.titem.purple::before{border-color:var(--purple);}
+.t-date{font-size:11px;font-weight:700;color:var(--blue);letter-spacing:1.5px;
+  text-transform:uppercase;margin-bottom:8px;}
+.titem.gold .t-date{color:var(--gold);}
+.titem.green .t-date{color:var(--green);}
+.titem.purple .t-date{color:var(--purple);}
+.t-role{font-size:18px;font-weight:800;letter-spacing:-.5px;margin-bottom:4px;}
+.t-org{font-size:13px;color:rgba(255,255,255,.4);margin-bottom:12px;}
+.t-bullets{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.t-bullets li{font-size:13px;color:rgba(255,255,255,.5);line-height:1.55;
+  padding-left:16px;position:relative;}
+.t-bullets li::before{content:'→';position:absolute;left:0;color:var(--blue);
+  font-size:12px;line-height:1.55;}
+.titem.gold .t-bullets li::before{color:var(--gold);}
+.titem.green .t-bullets li::before{color:var(--green);}
+.titem.purple .t-bullets li::before{color:var(--purple);}
+.t-tags{margin-top:10px;}
+
+/* ── PATENTS ── */
+.patent-card{background:linear-gradient(135deg,var(--gold-dim),transparent);
+  border:1px solid rgba(212,168,67,.3);border-radius:var(--r);padding:28px;
+  position:relative;overflow:hidden;transition:transform .3s,border-color .3s;}
+.patent-card:hover{transform:translateY(-4px);border-color:var(--gold);}
+.patent-card::after{content:'⚙';position:absolute;right:20px;bottom:20px;
+  font-size:64px;opacity:.06;}
+.patent-num{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:2px;
+  text-transform:uppercase;margin-bottom:8px;}
+.patent-title{font-size:16px;font-weight:700;letter-spacing:-.3px;margin-bottom:8px;}
+.patent-body{font-size:13px;color:rgba(0,0,0,.6);line-height:1.55;}
+.patent-link{display:inline-flex;align-items:center;gap:6px;margin-top:14px;
+  font-size:12px;color:var(--gold);font-weight:600;text-decoration:none;
+  border:1px solid rgba(212,168,67,.3);border-radius:99px;padding:5px 14px;
+  transition:background .2s;}
+.patent-link:hover{background:rgba(212,168,67,.15);}
+
+/* ── SKILL BARS ── */
+.skill-list{display:flex;flex-direction:column;gap:18px;margin-top:10px;}
+.skill-item{display:flex;flex-direction:column;gap:6px;}
+.skill-head{display:flex;justify-content:space-between;align-items:center;}
+.skill-name{font-size:13px;font-weight:600;color:rgba(255,255,255,.7);}
+.skill-pct{font-size:11px;color:rgba(255,255,255,.3);}
+.skill-track{height:5px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden;}
+.skill-fill{height:100%;border-radius:99px;
+  background:linear-gradient(90deg,var(--blue),var(--blue2));
+  width:0;transition:width 1.5s cubic-bezier(.16,1,.3,1);}
+.skill-fill.gold{background:linear-gradient(90deg,var(--gold),#f0c060);}
+.skill-fill.green{background:linear-gradient(90deg,var(--green),#6ee7b7);}
+
+/* ── SPOTLIGHT QUOTE ── */
+.spotlight{background:linear-gradient(135deg,rgba(0,113,227,.08),rgba(212,168,67,.06));
+  border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:50px 48px;
+  text-align:center;position:relative;overflow:hidden;}
+.spotlight::before{content:'❝';position:absolute;top:20px;left:30px;font-size:80px;
+  color:rgba(0,113,227,.12);font-family:Georgia,serif;line-height:1;}
+.spotlight-text{font-size:clamp(17px,2vw,24px);font-weight:300;line-height:1.65;
+  color:rgba(255,255,255,.75);max-width:780px;margin:0 auto;letter-spacing:-.2px;}
+.spotlight-text strong{color:#fff;font-weight:700;}
+.spotlight-attr{margin-top:20px;font-size:12px;color:rgba(255,255,255,.3);
+  letter-spacing:1.5px;text-transform:uppercase;}
+
+/* ── ATTRIBUTES WHEEL ── */
+.attr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px;}
+.attr-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:28px;display:flex;flex-direction:column;gap:12px;
+  transition:border-color .25s,transform .3s;}
+.attr-card:hover{transform:translateY(-4px);}
+.attr-icon{font-size:36px;}
+.attr-name{font-size:17px;font-weight:800;letter-spacing:-.5px;}
+.attr-desc{font-size:13px;color:rgba(255,255,255,.42);line-height:1.6;}
+.attr-pill{display:inline-flex;font-size:10px;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;padding:4px 12px;border-radius:99px;align-self:flex-start;}
+
+/* ── INDIA INITIATIVE ── */
+.india-band{background:linear-gradient(135deg,rgba(0,113,227,.07),rgba(48,209,88,.05));
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.india-band .section{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.india-graphic{position:relative;display:flex;align-items:center;justify-content:center;}
+.india-flag{font-size:100px;animation:float 4s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+/* ── CTA ── */
+#contact{
+  background:linear-gradient(135deg,#001a3d 0%,#000 50%,#0a0a0a 100%);
+  border-top:1px solid var(--border);}
+.cta-inner{max-width:700px;margin:0 auto;text-align:center;padding:100px 24px;}
+.cta-heading{font-size:clamp(32px,5vw,56px);font-weight:800;letter-spacing:-2.5px;
+  line-height:1.05;margin-bottom:16px;}
+.cta-sub{font-size:16px;color:rgba(255,255,255,.4);line-height:1.65;margin-bottom:40px;}
+.cta-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 30px;border-radius:99px;
+  font-size:14px;font-weight:600;text-decoration:none;border:none;cursor:pointer;
+  transition:transform .2s,box-shadow .2s;}
+.btn:hover{transform:translateY(-2px);}
+.btn-primary{background:var(--blue);color:#fff;
+  box-shadow:0 4px 24px rgba(0,113,227,.4);}
+.btn-primary:hover{background:#0077ed;box-shadow:0 8px 32px rgba(0,113,227,.5);}
+.btn-ghost{background:rgba(255,255,255,.06);color:#fff;
+  border:1px solid rgba(255,255,255,.15);}
+.btn-ghost:hover{background:rgba(255,255,255,.1);}
+
+/* ── FOOTER ── */
+footer{padding:30px 48px;border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;}
+.footer-brand{font-size:13px;color:rgba(255,255,255,.25);}
+.footer-note{font-size:11px;color:rgba(255,255,255,.15);letter-spacing:.5px;}
+
+/* ── PROGRESS RING ── */
+.ring-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;}
+.ring-label{font-size:11px;color:rgba(255,255,255,.35);letter-spacing:1px;
+  text-transform:uppercase;text-align:center;}
+.ring-stat{font-size:15px;font-weight:700;color:#fff;position:absolute;}
+
+/* ── ANIMATED COUNTER ── */
+.counter{display:inline-block;}
+
+/* ── SECTION DIVIDER ── */
+.sec-divider{height:1px;background:linear-gradient(90deg,transparent,var(--border) 30%,var(--border) 70%,transparent);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  nav{padding:0 20px;gap:16px;grid-template-columns:auto 1fr;}
+  .nav-links{display:none;}
+  .nav-right{grid-column:2;justify-content:flex-end;}
+  .section{padding:70px 20px;}
+  .g-3,.g-4,.g-5{grid-template-columns:repeat(2,1fr);}
+  .g-32,.g-23,.g-12{grid-template-columns:1fr;}
+  .lob-grid{grid-template-columns:repeat(3,1fr);}
+  .attr-grid{grid-template-columns:repeat(2,1fr);}
+  .india-band .section{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .hero-stats{gap:8px;}
+  .hstat{min-width:80px;padding:14px 16px;}
+  .hstat-num{font-size:28px;}
+  .g-2{grid-template-columns:1fr;}
+  .lob-grid{grid-template-columns:repeat(2,1fr);}
+  .attr-grid{grid-template-columns:1fr;}
+}
+
+/* ── PRINT / PDF EXPORT ── */
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}
+  html,body{background:#0a0a0a!important;color:#fff!important;}
+  nav,.scroll-cue{display:none!important;}
+  #hero{min-height:auto;padding:60px 40px 50px;page-break-after:avoid;}
+  .hero-orb,.hero-grid{display:none;}
+  .hero-inner{opacity:1!important;transform:none!important;}
+  .hero-badge,.hero-name,.hero-role,.hero-tagline,.hero-stats{opacity:1!important;transform:none!important;animation:none!important;}
+  .section{padding:40px 40px;max-width:100%;}
+  .band,.india-band{padding:40px 0;}
+  .spotlight{padding:32px 40px;}
+  .reveal,.reveal-left,.reveal-right{opacity:1!important;transform:none!important;}
+  .card,.lcard,.attr-card,.patent-card,.hstat,.lob{
+    break-inside:avoid;page-break-inside:avoid;}
+  .grid.g-3{grid-template-columns:repeat(3,1fr)!important;}
+  .grid.g-2{grid-template-columns:repeat(2,1fr)!important;}
+  .attr-grid{grid-template-columns:repeat(3,1fr)!important;}
+  .lob-grid{grid-template-columns:repeat(6,1fr)!important;}
+  .india-band .section{grid-template-columns:1fr 1fr!important;}
+  .g-12{grid-template-columns:1fr 2fr!important;}
+  .skill-fill{width:attr(data-width %)!important;}
+  #contact{background:#000!important;}
+  footer{padding:20px 40px;}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:9px;
+    color:rgba(255,255,255,.4);word-break:break-all;}
+  .patent-link::after,.nav-cta::after,.btn::after{content:none!important;}
+  @page{margin:0.5in;size:letter;}
+}
+
+/* ── INTERSECTION OBSERVER ANIMATIONS ── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-left{opacity:0;transform:translateX(-30px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);}
+.reveal-left.visible{opacity:1;transform:translateX(0);}
+.reveal-right{opacity:0;transform:translateX(30px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);}
+.reveal-right.visible{opacity:1;transform:translateX(0);}
+.delay1{transition-delay:.1s!important;}
+.delay2{transition-delay:.2s!important;}
+.delay3{transition-delay:.3s!important;}
+.delay4{transition-delay:.4s!important;}
+.delay5{transition-delay:.5s!important;}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ NAV ══════════════════ -->
+<nav>
+  <div class="nav-logo">T<span>.</span>Deshpande</div>
+  <ul class="nav-links">
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#attributes">Attributes</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#patents">Patents</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="mailto:tdeshpande@apple.com" class="nav-cta">Get in Touch →</a>
+  </div>
+</nav>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<section id="hero">
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-orb orb3"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">🍎 Apple Engineering Leader · 13 Years</div>
+    <h1 class="hero-name">
+      Tushar<br><span class="accent">Deshpande</span>
+    </h1>
+    <p class="hero-role">SME Manager · Global Manufacturing Excellence · Surface Technologies</p>
+    <p class="hero-tagline">Building world-class manufacturing teams and technologies across iPhone, Apple Watch, Mac & iPad — from Cupertino to India to China.</p>
+    <div class="hero-stats">
+      <div class="hstat blue"><div class="hstat-num"><span class="counter" data-to="13">0</span></div><div class="hstat-label">Years at Apple</div></div>
+      <div class="hstat gold"><div class="hstat-num"><span class="counter" data-to="5">0</span></div><div class="hstat-label">Product Lines</div></div>
+      <div class="hstat green"><div class="hstat-num"><span class="counter" data-to="2">0</span></div><div class="hstat-label">US Patents</div></div>
+      <div class="hstat orange"><div class="hstat-num"><span class="counter" data-to="10">0</span><sup>+</sup></div><div class="hstat-label">Technologies Led</div></div>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    <span>Scroll to explore</span>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 9l5 5 5-5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+</section>
+
+<!-- ══════════════════ SPOTLIGHT QUOTE ══════════════════ -->
+<div style="padding:0 48px 0;max-width:1160px;margin:0 auto;">
+  <div class="spotlight reveal">
+    <p class="spotlight-text">
+      "As a <strong>13-year Apple veteran</strong>, I've led multi-disciplinary programs, introduced new technologies, built vendor ecosystems, and grew teams of skilled SMEs — from <strong>Cupertino to India</strong>. My career is defined by one principle: <strong>first principles thinking married to relentless execution.</strong>"
+    </p>
+    <p class="spotlight-attr">Tushar Deshpande · SME Manager, Apple India</p>
+  </div>
+</div>
+
+<!-- ══════════════════ LOB COVERAGE ══════════════════ -->
+<div class="band band-light">
+  <div class="section on-light">
+    <p class="sec-eyebrow">Product Lines</p>
+    <h2 class="sec-heading">One Leader Across All Apple Hardware</h2>
+    <p class="sec-sub">Delivering manufacturing excellence across Apple's entire hardware portfolio — simultaneously, at scale.</p>
+    <div class="lob-grid reveal">
+      <div class="lob">
+        <div class="lob-icon">📱</div>
+        <div class="lob-name">iPhone</div>
+      </div>
+      <div class="lob">
+        <div class="lob-icon">⌚</div>
+        <div class="lob-name">Apple Watch</div>
+      </div>
+      <div class="lob">
+        <div class="lob-icon">💻</div>
+        <div class="lob-name">Mac</div>
+      </div>
+      <div class="lob">
+        <div class="lob-icon">🖥</div>
+        <div class="lob-name">iPad</div>
+      </div>
+      <div class="lob">
+        <div class="lob-icon">🎧</div>
+        <div class="lob-name">Audio &amp; Home</div>
+      </div>
+      <div class="lob">
+        <div class="lob-icon">🇮🇳</div>
+        <div class="lob-name">India Ops</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ EXPERTISE ══════════════════ -->
+<section id="expertise" class="band band-900">
+  <div class="section">
+    <p class="sec-eyebrow">Core Expertise</p>
+    <h2 class="sec-heading">Deep Technical Domains</h2>
+    <p class="sec-sub">Decades of hands-on mastery in the technologies that define Apple's premium hardware.</p>
+
+    <div class="grid g-3 reveal" style="margin-top:44px;">
+      <div class="card blue">
+        <span class="card-icon">⚗️</span>
+        <div class="card-title">Surface Finishing Technologies</div>
+        <div class="card-body">Expert in Anodization, PVD, Silk Screen, Pad Printing, Digital Inkjet, Sand Blasting, and allied manufacturing technologies at production scale.</div>
+        <div class="tags">
+          <span class="tag">Anodization</span>
+          <span class="tag">PVD</span>
+          <span class="tag white">Silk Screen</span>
+          <span class="tag white">Inkjet</span>
+        </div>
+      </div>
+      <div class="card gold">
+        <span class="card-icon">📊</span>
+        <div class="card-title">Process Control & Analytics</div>
+        <div class="card-body">Deep expertise in Statistical Process Control, DOE, Failure Analysis, Defect Characterization, DMAIC, FMEA, and Lean Manufacturing principles.</div>
+        <div class="tags">
+          <span class="tag gold">DMAIC</span>
+          <span class="tag gold">FMEA</span>
+          <span class="tag white">SPC</span>
+          <span class="tag white">DOE</span>
+        </div>
+      </div>
+      <div class="card green">
+        <span class="card-icon">🏗</span>
+        <div class="card-title">Manufacturing & Supply Chain</div>
+        <div class="card-body">SPOR selection, OSS management, spec negotiation, MIL/FACA reviews, vendor qualification, and high-volume precision manufacturing at Apple quality standards.</div>
+        <div class="tags">
+          <span class="tag green">SPOR</span>
+          <span class="tag green">OSS</span>
+          <span class="tag white">Vendor Dev</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g-3 reveal delay2" style="margin-top:14px;">
+      <div class="card purple">
+        <span class="card-icon">👥</span>
+        <div class="card-title">Talent Development & Culture</div>
+        <div class="card-body">Aggressively recruits world-class engineers — ensuring diversity, equal hiring practices, and strong cultural alignment to Apple values from day one.</div>
+        <div class="tags">
+          <span class="tag purple">Hiring</span>
+          <span class="tag purple">Culture</span>
+          <span class="tag white">Coaching</span>
+        </div>
+      </div>
+      <div class="card orange">
+        <span class="card-icon">🤝</span>
+        <div class="card-title">Cross-Functional Leadership</div>
+        <div class="card-body">Frequent collaboration with Industrial Design, Product Design, Manufacturing Design, and worldwide supplier teams — bridging creative vision and engineering reality.</div>
+        <div class="tags">
+          <span class="tag orange">ID Collab</span>
+          <span class="tag orange">PD</span>
+          <span class="tag white">Global Ops</span>
+        </div>
+      </div>
+      <div class="card blue">
+        <span class="card-icon">🔭</span>
+        <div class="card-title">Innovation & Future Processes</div>
+        <div class="card-body">Focused on automation, labor and capex reduction, and next-generation surface engineering. Continuously scouts, develops, and qualifies emerging manufacturing technologies.</div>
+        <div class="tags">
+          <span class="tag">Automation</span>
+          <span class="tag">Capex ↓</span>
+          <span class="tag white">Next-Gen</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skill bars -->
+    <div class="grid g-2 reveal delay3" style="margin-top:44px;align-items:start;">
+      <div class="card" style="padding:32px;">
+        <div class="card-title" style="margin-bottom:20px;">⚡ Technical Mastery</div>
+        <div class="skill-list">
+          <div class="skill-item">
+            <div class="skill-head"><span class="skill-name">Anodization & Surface Finishing</span><span class="skill-pct">Expert</span></div>
+            <div class="skill-track"><div class="skill-fill" data-width="97"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-head"><span class="skill-name">PVD & Thin Film Coatings</span><span class="skill-pct">Expert</span></div>
+            <div class="skill-track"><div class="skill-fill" data-width="95"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-head"><span class="skill-name">Printing Technologies (Screen, Digital, Pad)</span><span class="skill-pct">Expert</span></div>
+            <div class="skill-track"><div class="skill-fill" data-width="98"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-head"><span class="skill-name">Statistical Analysis & DOE</span><span class="skill-pct">Advanced</span></div>
+            <div class="skill-track"><div class="skill-fill" data-width="90"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-head"><span class="skill-name">Plastics, Stamping & Tooling</span><span class="skill-pct">Advanced</span></div>
+            <div class="skill-track"><div class="skill-fill gold" data-width="85"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="padding:32px;">
+        <div class="card-title" style="margin-bottom:20px;">🌱 Leadership Capabilities</div>
+        <div class="skill-list">
+          <div class="skill-item">
+            <div class="skill-head"><span class="skill-name">Team Building & Recruiting</span><span class="skill-pct">Expert</span></div>
+            <div class="skill-track"><div class="skill-fill green" data-width="96"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-head"><span class="skill-name">Supplier Development & Qualification</span><span class="skill-pct">Expert</span></div>
+            <div class="skill-track"><div class="skill-fill green" data-width="93"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-head"><span class="skill-name">Program Management (MP Ramp)</span><span class="skill-pct">Advanced</span></div>
+            <div class="skill-track"><div class="skill-fill" data-width="91"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-head"><span class="skill-name">Cross-Org Collaboration (ID, PD, MFG)</span><span class="skill-pct">Advanced</span></div>
+            <div class="skill-track"><div class="skill-fill gold" data-width="92"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-head"><span class="skill-name">Strategic Ops & Innovation</span><span class="skill-pct">Advanced</span></div>
+            <div class="skill-track"><div class="skill-fill" data-width="88"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ KEY ATTRIBUTES ══════════════════ -->
+<section id="attributes" class="band band-dark">
+  <div class="section">
+    <p class="sec-eyebrow">What I Bring to the Table</p>
+    <h2 class="sec-heading">Leadership Attributes</h2>
+    <p class="sec-sub">The qualities that define how I lead, decide, and deliver — every single day.</p>
+
+    <div class="attr-grid reveal">
+      <div class="attr-card" style="border-color:rgba(0,113,227,.2);">
+        <div class="attr-icon">🎯</div>
+        <div class="attr-name" style="color:var(--blue);">Results-Driven Decisiveness</div>
+        <div class="attr-desc">Strong, decisive and results-producing leader who consistently demonstrates year-over-year improvements in state-of-the-art manufacturing processes. Never waits — drives outcomes.</div>
+        <span class="attr-pill" style="background:var(--blue-dim);color:var(--blue);">EXECUTION</span>
+      </div>
+      <div class="attr-card" style="border-color:rgba(212,168,67,.2);">
+        <div class="attr-icon">🔬</div>
+        <div class="attr-name" style="color:var(--gold);">First-Principles Thinker</div>
+        <div class="attr-desc">Consistently applies first-principles thinking to complex engineering challenges — decomposing problems to their fundamentals before building elegant, scalable solutions.</div>
+        <span class="attr-pill" style="background:var(--gold-dim);color:var(--gold);">PROBLEM SOLVING</span>
+      </div>
+      <div class="attr-card" style="border-color:rgba(48,209,88,.2);">
+        <div class="attr-icon">📊</div>
+        <div class="attr-name" style="color:var(--green);">Data-Driven Leadership</div>
+        <div class="attr-desc">Encourages and mandates a data-driven approach across all team activities — pushing DMAIC, FMEA, FA/EC studies, and rigorous statistical analysis to achieve process parity and beyond.</div>
+        <span class="attr-pill" style="background:var(--green-dim);color:var(--green);">ANALYTICAL</span>
+      </div>
+      <div class="attr-card" style="border-color:rgba(191,90,242,.2);">
+        <div class="attr-icon">🌱</div>
+        <div class="attr-name" style="color:var(--purple);">Talent Multiplier</div>
+        <div class="attr-desc">Brings out the best in engineers through recruiting, coaching, and cultural alignment. Creates motivated, enthusiastic teams that grow with Apple's mission and standards.</div>
+        <span class="attr-pill" style="background:var(--purple-dim);color:var(--purple);">PEOPLE LEADER</span>
+      </div>
+      <div class="attr-card" style="border-color:rgba(255,159,10,.2);">
+        <div class="attr-icon">🌍</div>
+        <div class="attr-name" style="color:var(--orange);">Global Operator</div>
+        <div class="attr-desc">Seamlessly navigates operations across Cupertino, India, and China — balancing cultural nuance, timezone complexity, and cross-functional dependencies to deliver on time.</div>
+        <span class="attr-pill" style="background:var(--orange-dim);color:var(--orange);">GLOBAL MINDSET</span>
+      </div>
+      <div class="attr-card" style="border-color:rgba(0,113,227,.2);">
+        <div class="attr-icon">💡</div>
+        <div class="attr-name" style="color:var(--blue);">Innovation Catalyst</div>
+        <div class="attr-desc">Consistently scouts and deploys emerging manufacturing technologies — from automation to new materials science — driving continuous improvement and leapfrog innovations with suppliers.</div>
+        <span class="attr-pill" style="background:var(--blue-dim);color:var(--blue);">INNOVATOR</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ IMPACT METRICS ══════════════════ -->
+<section id="impact" class="band band-dark">
+  <div class="section">
+    <p class="sec-eyebrow">Measurable Impact</p>
+    <h2 class="sec-heading">Impact that speaks for itself</h2>
+    <p class="sec-sub">Real outcomes delivered across programs, people, and products.</p>
+
+    <div class="grid g-3 reveal delay2" style="margin-top:44px;">
+      <div class="card">
+        <span class="card-icon">🔬</span>
+        <div class="card-title">Process Innovation at Scale</div>
+        <div class="card-body">Automated glass decoration processes for back glass components — delivering superior reliability, cosmetic output, and structural integrity across multiple iPhone generations.</div>
+        <div class="tags"><span class="tag">Back Glass</span><span class="tag green">Automation</span><span class="tag white">iPhone</span></div>
+      </div>
+      <div class="card blue">
+        <span class="card-icon">🎨</span>
+        <div class="card-title">Color Thrust & Brittle Components</div>
+        <div class="card-body">Led color innovation thrust for brittle enclosure components. Worked with ID teams to bring vibrant, high-appeal color profiles to market — pushing creative and technical boundaries simultaneously.</div>
+        <div class="tags"><span class="tag">PVD</span><span class="tag">Coatings</span><span class="tag gold">Color</span></div>
+      </div>
+      <div class="card gold">
+        <span class="card-icon">🛡</span>
+        <div class="card-title">Anodizing Safety Initiative</div>
+        <div class="card-body">Played a pivotal role in the Ano Safety program — a milestone that represents an industry benchmark for safe, sustainable anodization. Recovered and realigned the production line to consistently exceed targets.</div>
+        <div class="tags"><span class="tag gold">Safety</span><span class="tag">Anodizing</span><span class="tag green">Industry-First</span></div>
+      </div>
+    </div>
+
+    <div class="grid g-3 reveal delay3" style="margin-top:14px;">
+      <div class="card green">
+        <span class="card-icon">🇮🇳</span>
+        <div class="card-title">Supply Chain Resiliency — India</div>
+        <div class="card-body">Built the foundation of Apple's India supply chain resiliency initiative — identifying, qualifying, and commending key tool rooms and machining partners for world-class precision manufacturing.</div>
+        <div class="tags"><span class="tag green">India</span><span class="tag">Tooling</span><span class="tag white">Resilience</span></div>
+      </div>
+      <div class="card purple">
+        <span class="card-icon">🧪</span>
+        <div class="card-title">Advanced PVD & Ink Engineering</div>
+        <div class="card-body">Deployed advanced PVD simulations and ink formulation methodologies. Brought BYD up as a critical supplier for decorative coatings. Drove ink architecture innovation to eliminate leakage paths in glass systems.</div>
+        <div class="tags"><span class="tag purple">PVD</span><span class="tag">BYD</span><span class="tag">Ink Arch</span></div>
+      </div>
+      <div class="card orange">
+        <span class="card-icon">📐</span>
+        <div class="card-title">Complex cosmetic molding and stamping</div>
+        <div class="card-body">Leading deployment of complex cosmetic insert molding processes — by building state of the art tool rooms with capabilities ranging from design to precision tool fabrication to accurate tool assembly and fitting.</div>
+        <div class="tags"><span class="tag orange">Insert Molding</span><span class="tag">Plastics</span><span class="tag">India 2026</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ INDIA INITIATIVE ══════════════════ -->
+<div class="india-band">
+  <div class="band" style="padding:80px 0;">
+    <div class="section" style="display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;">
+      <div class="reveal-left">
+        <p class="sec-eyebrow">India Operations</p>
+        <h2 class="sec-heading">Building Apple's India Manufacturing Ecosystem</h2>
+        <p style="font-size:14.5px;color:rgba(255,255,255,.45);margin-top:16px;line-height:1.7;">
+          Since May 2023, Tushar has been the driving force behind Apple's India SME operations — establishing a world-class manufacturing footprint from scratch. From toolrooms to anodizing lines, from stamping to plastics, the India team is now a critical node in Apple's global supply chain.
+        </p>
+        <div style="margin-top:28px;display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:flex-start;gap:14px;">
+            <span style="font-size:20px;flex-shrink:0;">🧱</span>
+            <div><div style="font-size:14px;font-weight:700;margin-bottom:3px;">Built from the Ground Up</div><div style="font-size:13px;color:rgba(255,255,255,.4);line-height:1.5;">Recruited, trained, and aligned an entirely new India SME team — matching Cupertino's caliber</div></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:14px;">
+            <span style="font-size:20px;flex-shrink:0;">🔗</span>
+            <div><div style="font-size:14px;font-weight:700;margin-bottom:3px;">Supply Chain Resiliency</div><div style="font-size:13px;color:rgba(255,255,255,.4);line-height:1.5;">Pioneered 17+ strategic technology bring ups, commended critical equipment, tool rooms and machining partners</div></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:14px;">
+            <span style="font-size:20px;flex-shrink:0;">📈</span>
+            <div><div style="font-size:14px;font-weight:700;margin-bottom:3px;">Performance Excellence</div><div style="font-size:13px;color:rgba(255,255,255,.4);line-height:1.5;">Achieved 99% yield on anodizing lines; Further advancement to industry 4.0 capability</div></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:14px;">
+            <span style="font-size:20px;flex-shrink:0;">🚀</span>
+            <div><div style="font-size:14px;font-weight:700;margin-bottom:3px;">Future Roadmap</div><div style="font-size:13px;color:rgba(255,255,255,.4);line-height:1.5;">Expand enclosure site expansions, Glass factory bring up, Magnet processing diversification</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-right" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card green" style="text-align:center;padding:36px;">
+          <div style="font-size:64px;animation:float 4s ease-in-out infinite;">🇮🇳</div>
+          <div style="font-size:28px;font-weight:800;color:var(--green);margin-top:16px;">India SME Operations</div>
+          <div style="font-size:13px;color:rgba(255,255,255,.4);margin-top:8px;line-height:1.6;">Anodizing · Coating · Printing · PVD<br>Plastics · Stamping · Tooling</div>
+        </div>
+        <div class="grid g-4" style="gap:10px;">
+          <div class="card" style="text-align:center;padding:18px 10px;">
+            <div style="font-size:22px;font-weight:800;color:var(--blue);">13</div>
+            <div style="font-size:10px;color:rgba(255,255,255,.3);margin-top:4px;letter-spacing:.5px;">TECHNOLOGY FOCUS</div>
+          </div>
+          <div class="card" style="text-align:center;padding:18px 10px;">
+            <div style="font-size:22px;font-weight:800;color:var(--orange);">7</div>
+            <div style="font-size:10px;color:rgba(255,255,255,.3);margin-top:4px;letter-spacing:.5px;">SUPPLIER SITES DEV</div>
+          </div>
+          <div class="card" style="text-align:center;padding:18px 10px;">
+            <div style="font-size:22px;font-weight:800;color:var(--gold);">99%</div>
+            <div style="font-size:10px;color:rgba(255,255,255,.3);margin-top:4px;letter-spacing:.5px;">YIELD</div>
+          </div>
+          <div class="card" style="text-align:center;padding:18px 10px;">
+            <div style="font-size:22px;font-weight:800;color:var(--green);">4.0</div>
+            <div style="font-size:10px;color:rgba(255,255,255,.3);margin-top:4px;letter-spacing:.5px;">INDUSTRY ADVANCEMENTS</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ CAREER JOURNEY ══════════════════ -->
+<div class="band band-light" id="journey">
+  <div class="section on-light">
+    <p class="sec-eyebrow">Career Journey</p>
+    <h2 class="sec-heading">13 Years of Engineering Leadership at Apple</h2>
+    <p class="sec-sub">A trajectory defined by expanding ownership, growing teams, and delivering firsts across every role.</p>
+
+    <div class="grid g-12 reveal" style="margin-top:44px;align-items:start;">
+      <!-- Timeline -->
+      <div>
+        <div class="timeline" style="--blue:#0071e3;--gold:#d4a843;--green:#30d158;--border:rgba(0,0,0,.1);">
+
+          <div class="titem" style="--blue:#0071e3;">
+            <div class="t-date" style="color:#0071e3;">May 2023 — Present</div>
+            <div class="t-role" style="color:#1d1d1f;">SME Manager · India</div>
+            <div class="t-org" style="color:#6e6e73;">Apple, Inc — Cupertino & India Operations</div>
+            <ul class="t-bullets" style="--blue:#0071e3;">
+              <li style="color:#444;">Built and leads India's SME team — Anodizing, Coating, Printing, PVD, Plastics, Stamping & Tooling across all Apple product lines</li>
+              <li style="color:#444;">Pioneered 17+ key supplier relationships; driving Supply Chain Resiliency initiative</li>
+              <li style="color:#444;">Achieved 99% yield on anodizing line; on track for 4.0% scrap target CQ1 2026</li>
+              <li style="color:#444;">Aggressively recruited and developed top engineering talent; establishing Apple India culture</li>
+              <li style="color:#444;">Leads SPOR selection, OSS management, MIL/FACA reviews, and MP spec negotiations</li>
+            </ul>
+            <div class="t-tags tags"><span class="tag">Team Leadership</span><span class="tag">India Ops</span><span class="tag green">Supplier Dev</span></div>
+          </div>
+
+          <div class="titem gold" style="padding-top:0;">
+            <div class="t-date" style="color:#d4a843;">Oct 2019 — May 2023</div>
+            <div class="t-role" style="color:#1d1d1f;">SME Manager · Cupertino</div>
+            <div class="t-org" style="color:#6e6e73;">Apple, Inc — HQ Cupertino</div>
+            <ul class="t-bullets">
+              <li style="color:#444;">Managed SME Decoration team for ALL Apple LOBs — iPhone, Watch, Mac, iPad simultaneously</li>
+              <li style="color:#444;">Implemented color thrust on brittle components; deployed advanced PVD simulations</li>
+              <li style="color:#444;">Brought up BYD as a critical supplier; patented chemical glass texture methods (2 US Patents)</li>
+              <li style="color:#444;">Hired and grew world-class engineers in printing and thin film coating</li>
+              <li style="color:#444;">Direct collaboration with Industrial Design, Product Design, and Manufacturing Design orgs</li>
+            </ul>
+            <div class="t-tags tags"><span class="tag gold">All LOBs</span><span class="tag">Patents</span><span class="tag">ID Collab</span></div>
+          </div>
+
+          <div class="titem" style="border-color:rgba(48,209,88,.4);padding-top:0;">
+            <div class="t-date" style="color:#6e6e73;">Apr 2013 — Oct 2019</div>
+            <div class="t-role" style="color:#1d1d1f;">AME · Cupertino</div>
+            <div class="t-org" style="color:#6e6e73;">Apple, Inc — Cupertino</div>
+            <ul class="t-bullets">
+              <li style="color:#444;">Automated glass decoration for back glass — achieving top-tier reliability & cosmetic output</li>
+              <li style="color:#444;">Defined process for narrow-bezzel BG with vibrant ID-specified color palette</li>
+              <li style="color:#444;">Developed DFM process flows, machine specs, consumables for coating/printing processes</li>
+              <li style="color:#444;">Qualified world-class equipment manufacturers; provided onsite manufacturing ramp support</li>
+            </ul>
+            <div class="t-tags tags"><span class="tag">Process Dev</span><span class="tag">Back Glass</span><span class="tag white">DFM</span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Side panel -->
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="lcard" style="background:linear-gradient(135deg,#fff7e6,#fff);border-color:rgba(212,168,67,.3);">
+          <div style="font-size:12px;font-weight:700;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;">⭐ Next Step Vision</div>
+          <div style="font-size:14px;font-weight:800;color:#1d1d1f;margin-bottom:8px;line-height:1.3;">Ready to Scale Up to Senior Manager-Level Leadership</div>
+          <div style="font-size:12.5px;color:#6e6e73;line-height:1.6;">13 years of progressive ownership — from AME to managing global teams across 5 geographies. Ready to lead at the next level.</div>
+        </div>
+        <div class="lcard">
+          <div style="font-size:13px;font-weight:700;color:#1d1d1f;margin-bottom:10px;">📍 Previous Experience</div>
+          <div style="font-size:12.5px;color:#6e6e73;line-height:1.6;">
+            <strong style="color:#1d1d1f;">Saint-Gobain Desjonqueres</strong><br>
+            Print Specialist · Sparta, GA<br>Led 40+ person team in ACL / Screen Printing<br>
+            <span style="font-size:11px;color:#aaa;">Jan 2011 – Mar 2013</span>
+          </div>
+          <div style="height:1px;background:rgba(0,0,0,.06);margin:12px 0;"></div>
+          <div style="font-size:12.5px;color:#6e6e73;line-height:1.6;">
+            <strong style="color:#1d1d1f;">Pittsburg State University</strong><br>
+            Graduate Teaching Assistant<br>
+            <span style="font-size:11px;color:#aaa;">Feb 2009 – Dec 2010</span>
+          </div>
+        </div>
+        <div class="lcard" style="text-align:center;">
+          <div style="font-size:44px;margin-bottom:10px;">🎓</div>
+          <div style="font-weight:800;font-size:16px;color:#1d1d1f;margin-bottom:4px;">Education</div>
+          <div style="font-size:13px;color:#6e6e73;margin-bottom:14px;line-height:1.5;">
+            <strong style="color:#1d1d1f;">MS Technology Management</strong><br>
+            Printing Management · PSU, Kansas<br>
+            <span style="color:var(--blue);font-weight:700;">GPA 3.58</span>
+          </div>
+          <div style="font-size:13px;color:#6e6e73;line-height:1.5;">
+            <strong style="color:#1d1d1f;">BE Printing Engineering</strong><br>
+            Graphic Comm. · Savitribai Phule Univ.<br>
+            <span style="color:var(--blue);font-weight:700;">GPA 3.68</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ PATENTS ══════════════════ -->
+<div class="band band-light" id="patents">
+  <div class="section on-light">
+    <p class="sec-eyebrow">Intellectual Property</p>
+    <h2 class="sec-heading">US Patents · Inventor</h2>
+    <p class="sec-sub">Two granted US patents reflecting deep innovation at the intersection of materials science, glass engineering, and Apple product design.</p>
+    <div class="grid g-2 reveal" style="margin-top:44px;">
+      <div class="patent-card">
+        <div class="patent-num">US Patent · US11691912B2</div>
+        <div class="patent-title" style="color:#1d1d1f;">Chemically Strengthened and Textured Glass Housing Member</div>
+        <div class="patent-body">Patented chemical treatment methodology for glass housing members — achieving precision surface texturing to eliminate ink leakage and enhance structural cosmetic architecture in Apple device enclosures.</div>
+        <a href="https://patents.google.com/patent/US11691912B2/en" target="_blank" class="patent-link" style="color:var(--gold);border-color:rgba(212,168,67,.4);">View Patent →</a>
+      </div>
+      <div class="patent-card">
+        <div class="patent-num">US Patent · US11632448B2</div>
+        <div class="patent-title" style="color:#1d1d1f;">Handheld Electronic Device</div>
+        <div class="patent-body">Innovative design and manufacturing architecture for handheld electronic devices — encompassing enclosure, materials, and assembly innovations that define Apple's premium device experience.</div>
+        <a href="https://patents.google.com/patent/US11632448B2/en" target="_blank" class="patent-link" style="color:var(--gold);border-color:rgba(212,168,67,.4);">View Patent →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ CONTACT / CTA ══════════════════ -->
+<section id="contact">
+  <div class="cta-inner reveal">
+    <div style="font-size:48px;margin-bottom:20px;">👋</div>
+    <h2 class="cta-heading">Let's Build<br><span style="color:var(--blue);">The Next Chapter</span></h2>
+    <p class="cta-sub">13 years of engineering leadership, two US patents, a proven track record across all Apple hardware lines, and a growing global team. Ready to step up and lead at scale.</p>
+    <div class="cta-buttons">
+      <a href="mailto:tdeshpande@apple.com" class="btn btn-primary">📧 tdeshpande@apple.com</a>
+      <a href="tel:4086235548" class="btn btn-ghost">📱 408-623-5548</a>
+    </div>
+    <div style="margin-top:40px;display:flex;gap:24px;justify-content:center;flex-wrap:wrap;">
+      <div style="text-align:center;">
+        <div style="font-size:11px;color:rgba(255,255,255,.2);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;">Location</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.5);">Fremont, CA · Open to Cupertino</div>
+      </div>
+      <div style="width:1px;background:var(--border);"></div>
+      <div style="text-align:center;">
+        <div style="font-size:11px;color:rgba(255,255,255,.2);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;">Role Level</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.5);">Senior Manager</div>
+      </div>
+      <div style="width:1px;background:var(--border);"></div>
+      <div style="text-align:center;">
+        <div style="font-size:11px;color:rgba(255,255,255,.2);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;">Focus</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.5);">Manufacturing · Supply Chain · Engineering</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<footer>
+  <div class="footer-brand">© 2026 Tushar Shrikant Deshpande · Apple, Inc.</div>
+  <div class="footer-note">Confidential · Internal Use Only</div>
+</footer>
+
+<script>
+// ── Intersection Observer: Reveal animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+// ── Counter animation
+function animateCounter(el) {
+  const target = +el.dataset.to;
+  const dur = 1800;
+  const step = 16;
+  const inc = target / (dur / step);
+  let cur = 0;
+  const t = setInterval(() => {
+    cur = Math.min(cur + inc, target);
+    el.textContent = Math.floor(cur);
+    if(cur >= target) clearInterval(t);
+  }, step);
+}
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      animateCounter(e.target);
+      counterObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+// ── Skill bar fill on scroll
+const skillObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.querySelectorAll('.skill-fill').forEach(fill => {
+        fill.style.width = fill.dataset.width + '%';
+      });
+      skillObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.card').forEach(c => {
+  if(c.querySelector('.skill-fill')) skillObserver.observe(c);
+});
+
+// ── Parallax orbs on mouse move
+document.addEventListener('mousemove', (e) => {
+  const x = (e.clientX / window.innerWidth - 0.5) * 2;
+  const y = (e.clientY / window.innerHeight - 0.5) * 2;
+  document.querySelector('.orb1').style.transform = `translateX(calc(-50% + ${x * 18}px)) translateY(${y * 10}px)`;
+  document.querySelector('.orb2').style.transform = `translateX(${x * -12}px) translateY(${y * -8}px)`;
+  document.querySelector('.orb3').style.transform = `translateX(${x * 15}px) translateY(${y * 12}px)`;
+});
+
+// ── Smooth active nav highlight
+const sections = document.querySelectorAll('section[id], div[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+const navEl = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if(window.scrollY >= s.offsetTop - 120) current = s.id;
+  });
+  navLinks.forEach(a => {
+    const isActive = a.getAttribute('href') === '#'+current;
+    a.classList.toggle('active', isActive);
+    a.style.color = isActive ? '#fff' : '';
+  });
+  // Frosted nav on scroll
+  navEl.classList.toggle('scrolled', window.scrollY > 50);
+}, { passive: true });
+</script>
+</body>
+</html>
